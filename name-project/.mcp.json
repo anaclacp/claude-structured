@@ -1,0 +1,41 @@
+{
+    "_comment": "Configuração de integrações MCP (tools externas usadas pela IA)",
+
+    "version": "1.0",
+
+    "providers": {
+        "_comment_providers": "Serviços externos conectados",
+
+        "github": {
+            "_comment": "Integração com repositórios",
+            "enabled": true,
+            "token_env": "GITHUB_TOKEN"
+        },
+
+        "slack": {
+            "_comment": "Envios de notificações para canais",
+            "enabled": false,
+            "webhook_url_env": "SLACK_WEBHOOK_URL"
+        },
+
+        "database": {
+            "_comment": "Conexão com banco de dados para armazenamento de informações",
+            "enabled": true,
+            "type": "postgresql",
+            "connection_env": "DATABASE_URL"
+        }
+    },
+    "tools": {
+        "_comment_tools": "Ferramentas disponiveis para a IA",
+
+        "create_issue": {
+            "provider": "github",
+            "enabled": true
+        },
+
+        "send_notification": {
+            "provider": "slack",
+            "enabled": false
+        }
+    }
+}
